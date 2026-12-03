@@ -8,7 +8,7 @@ These changes are on `main` but not released yet: the project was paused (archiv
 
 ### Project
 
-- **Paused (archived), not abandoned:** development is on hold, to be resumed later. The README, `AGENTS.md` and `CONTRIBUTING.md` say so, the implemented plans moved to `docs/archive/plans/`, and a final audit removed unused code and corrected stale references, notices and docs. Two interface texts changed with it: the status line after opening a downloaded scene points to **Help › Credits and Licenses…** (it named the File menu), and the **Sampling strategy** tooltip says MetalFX also denoises Standard MIS.
+- **Paused (archived), not abandoned:** I've put development on hold and plan to resume it. The README, `AGENTS.md` and `CONTRIBUTING.md` say so, the implemented plans moved to `docs/archive/plans/`, and a final audit removed unused code and corrected stale references, notices and docs. Two interface texts changed with it: the status line after opening a downloaded scene points to **Help › Credits and Licenses…** (it named the File menu), and the **Sampling strategy** tooltip says MetalFX also denoises Standard MIS.
 
 ### Rendering
 
