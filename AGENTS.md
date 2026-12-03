@@ -1,3 +1,7 @@
+# Project status
+
+The project is archived (user decision, 2026-12-03): it is on hold, and the README, `CONTRIBUTING.md` and `CHANGELOG.md` say so. Do not start new features, releases or refactors unless the user resumes the project; when they do, remove the archive notices in the same change. The rules below still apply to any change.
+
 # Renderer direction
 
 Keep the existing Swift/Metal renderer and extend it incrementally (user decision, 2026-09-04). Preserve its ReSTIR and MetalFX integration while adding material and texture capabilities. External libraries may supply components; replacing the rendering engine is outside the current direction. Proposed dependencies in `REFERENCES.md` remain unimplemented until actually integrated.

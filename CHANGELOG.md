@@ -1,8 +1,14 @@
 # Changelog
 
-Metal Vibe Tracer is in early development: releases are validated builds, not stable APIs or file formats. Every method below is cited, with its adaptations, in [REFERENCES.md](REFERENCES.md); measurements are in [tests/PERFORMANCE.md](tests/PERFORMANCE.md) and [docs/SCENE_STORAGE_DESIGN.md](docs/SCENE_STORAGE_DESIGN.md).
+Metal Vibe Tracer was archived on 2026-12-03, in early development: releases are validated builds, not stable APIs or file formats. Every method below is cited, with its adaptations, in [REFERENCES.md](REFERENCES.md); measurements are in [tests/PERFORMANCE.md](tests/PERFORMANCE.md) and [docs/SCENE_STORAGE_DESIGN.md](docs/SCENE_STORAGE_DESIGN.md).
 
 ## Unreleased
+
+These changes are on `main` but were never released: the project was archived on 2026-12-03, after 0.4.0.
+
+### Project
+
+- **Archived:** the project is on hold and no longer maintained. The README, `AGENTS.md` and `CONTRIBUTING.md` say so, the implemented plans moved to `docs/archive/plans/`, and a final audit removed unused code and corrected stale references, notices and docs.
 
 ### Rendering
 
