@@ -8,7 +8,7 @@ extension StudioController {
     "ReSTIR Direct + Indirect", "Standard MIS", "Light Only (NEE)", "BSDF Only",
   ]
   static let strategyHelp =
-    "ReSTIR Direct + Indirect reuses light and path samples across neighbouring pixels and frames; MetalFX denoises only this strategy. Standard MIS combines light and BSDF sampling, and renders scenes with participating media or caustic light tracing. Light Only (NEE) and BSDF Only use one technique each."
+    "ReSTIR Direct + Indirect reuses light and path samples across neighbouring pixels and frames; MetalFX denoises this strategy and Standard MIS. Standard MIS combines light and BSDF sampling, and renders scenes with participating media or caustic light tracing. Light Only (NEE) and BSDF Only use one technique each."
   // The Preview resolution popup's choices; a project value between them shows as an extra "Custom (NN%)" item.
   static let previewScaleChoices: [(scale: Float, title: String)] = [
     (0.25, "25%"), (1 / 3, "33%"), (0.5, "50%"), (2 / 3, "67%"), (0.75, "75%"), (1, "100%"),

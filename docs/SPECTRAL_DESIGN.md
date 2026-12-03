@@ -460,8 +460,8 @@ its wavelengths from the replay seed. Every reservoir size is unchanged.
 **Caching that did not pay.** Converting a vertex's albedo once into a cached `Material` field, and
 the area light's colour once per kernel into `Wavelengths`, cut the conversions but made the frame
 5–30% slower (register pressure in the path loops). The kept caches cost no registers: the area
-light's Lagrange multipliers are solved on the host per frame (`SpectralColour`,
-`SpectralScene.lightLagrange`), the CMFs and the phase are read from a per-nanometre float4 table,
+light colour uses an emission basis whose six corner spectra the host solves per scene
+(`SpectralColour.lagrange`, `SPECTRAL_BASIS`), the CMFs and the phase are read from a per-nanometre float4 table,
 and a D65 sun lets the environment convert in one piece.
 
 **Default: Automatic, which was RGB unless the scene needs wavelengths (superseded by §12).** Spectral transport costs

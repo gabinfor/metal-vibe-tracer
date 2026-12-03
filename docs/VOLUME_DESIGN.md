@@ -141,7 +141,7 @@ dominant wavelengths. Authoring:
 - Surface vertices behave exactly as in the existing path loop (BSDF sampling, NEE, Russian roulette,
   dispersion hero lanes), with media tracked across refractive and boundary surfaces.
 - When media are present, the host resolves the strategy to **Standard MIS** for the frame and skips
-  the ReSTIR passes; the inspector says so. MetalFX, which accompanies ReSTIR, is off for such frames: they display raw accumulation.
+  the ReSTIR passes; the inspector says so. **MetalFX preview**, when on, denoises these Standard MIS frames as it does any Standard MIS render.
 - The preview camera fog (`apply_camera_fog`) is skipped when a scene medium is set.
 
 ## 5. GPU data

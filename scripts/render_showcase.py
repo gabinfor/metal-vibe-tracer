@@ -11,8 +11,9 @@ and test images are not denoised. A shot with "denoise": true uses Open Image De
 for a high-sample showcase render); "indirectClamp": c caps each sample's indirect luminance at c, a biased
 firefly control that the image notes must state; "raw": true exports linear radiance as OpenEXR (renderer comparisons);
 "keepRaw": true with "denoise": true also saves the undenoised image of the same render as NAME-raw.png.
-A normal run needs every shot's scene file: the McGuire scenes unpacked under build/scenes (build/scenes/download.sh)
-and Bitterli's archives unpacked as build/scenes/<stem>/<stem>/scene_v3.xml (the ten bitterli-* shots). The run stops
+A normal run needs every shot's scene file: the McGuire scenes unpacked under build/scenes (archive URLs in
+Sources/SceneCatalog.swift) and Bitterli's archives unpacked as build/scenes/<stem>/<stem>/scene_v3.xml (scene_v0.6.xml
+for Water Caustic; the ten bitterli-* shots). The run stops
 before rendering when one is missing, with one line naming the shot and the file and a non-zero exit status;
 --only (the shots it names) or --thumbnails (which skips scenes that are not installed) avoids that.
 --scale and --samples override every shot for quick framing previews. Images go to --out

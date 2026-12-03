@@ -577,7 +577,7 @@
     "the shot's view sets the focus distance to the camera's (\(String(describing: opened.options.focusDistance)))")
   require(opened.importReport?.first == mitsubaEntry.attribution && controller.projectURL == nil && controller.documentEdited
     && !scenes.isVisible && reportSheets == 0 && controller.history.canUndo
-    && controller.status.stringValue == "Opened \(mitsubaEntry.title) \(mitsubaEntry.credit!), \(mitsubaEntry.license!). Credits: File > Credits and Licenses….",
+    && controller.status.stringValue == "Opened \(mitsubaEntry.title) \(mitsubaEntry.credit!), \(mitsubaEntry.license!). Credits: Help > Credits and Licenses….",
     "the Mitsuba scene opens untitled with its credit first in the report, no report sheet and the Scenes window hidden: \(controller.status.stringValue)")
   history.undo()
   waitUntil({ !controller.isBusy }, seconds: 60)
@@ -633,7 +633,7 @@
     && controller.project.importReport?.first == mitsubaEntry.attribution && controller.project.views["Mitsuba: camera"] != nil
     && controller.project.caustics == 3 && controller.project.graph?.assets.map(\.geometry.count).reduce(0, +) == 4
     && !scenes.isVisible && controller.errorMessage == nil
-    && controller.status.stringValue == "Opened \(mitsubaEntry.title) \(mitsubaEntry.credit!), \(mitsubaEntry.license!). Credits: File > Credits and Licenses….",
+    && controller.status.stringValue == "Opened \(mitsubaEntry.title) \(mitsubaEntry.credit!), \(mitsubaEntry.license!). Credits: Help > Credits and Licenses….",
     "a finished Mitsuba download opens the scene through the importer and hides the Scenes window: \(controller.status.stringValue)")
   history.undo()
   waitUntil({ !controller.isBusy }, seconds: 60)
