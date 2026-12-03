@@ -1,6 +1,6 @@
 # Archived records
 
-These files record the September 2026 code audit and its remediation, and the implementation plans of November 2026. They are kept as history and are not maintained; the whole project was archived on 2026-12-03 (see the [README](../../README.md)). Work after the remediation, including its current open issues, is recorded in [REFERENCES.md](../../REFERENCES.md) and [tests/PERFORMANCE.md](../../tests/PERFORMANCE.md).
+These files record the September 2026 code audit and its remediation, and the implementation plans of November 2026. They are kept as history and are not maintained; the project as a whole has been paused, not abandoned, since 2026-12-03 (see the [README](../../README.md)). Work after the remediation, including its current open issues, is recorded in [REFERENCES.md](../../REFERENCES.md) and [tests/PERFORMANCE.md](../../tests/PERFORMANCE.md).
 
 | File | Content |
 | --- | --- |

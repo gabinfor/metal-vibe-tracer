@@ -5,12 +5,12 @@
 **A spectral GPU path tracer for macOS, built with Swift and Metal.**<br>
 Real-time ReSTIR, OpenPBR materials, OpenUSD import, and denoised exports.
 
-![macOS 26+](https://img.shields.io/badge/macOS-26%2B-000000?logo=apple&logoColor=white) ![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white) ![Metal](https://img.shields.io/badge/Metal-ray%20tracing-8A8A8A) ![License: MIT](https://img.shields.io/badge/license-MIT-blue) [![Latest release](https://img.shields.io/github/v/release/gabinfor/metal-vibe-tracer)](https://github.com/gabinfor/metal-vibe-tracer/releases/latest) ![Status: archived](https://img.shields.io/badge/status-archived-lightgrey)
+![macOS 26+](https://img.shields.io/badge/macOS-26%2B-000000?logo=apple&logoColor=white) ![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white) ![Metal](https://img.shields.io/badge/Metal-ray%20tracing-8A8A8A) ![License: MIT](https://img.shields.io/badge/license-MIT-blue) [![Latest release](https://img.shields.io/github/v/release/gabinfor/metal-vibe-tracer)](https://github.com/gabinfor/metal-vibe-tracer/releases/latest) ![Status: paused](https://img.shields.io/badge/status-paused%20%28archived%29-lightgrey)
 
 </div>
 
 > [!IMPORTANT]
-> **This project is archived (2026-12-03).** It is on hold and no longer maintained: no new features, fixes or releases are planned, and issues and pull requests are not being accepted. The last release is [0.4.0](https://github.com/gabinfor/metal-vibe-tracer/releases/tag/v0.4.0); `main` also holds the changes listed under *Unreleased* in [CHANGELOG.md](CHANGELOG.md), which were never released. The code, documentation and measurements are kept as they were at archiving, and the MIT license still applies.
+> **This project is paused, not abandoned (archived on 2026-12-03).** Development is on hold while the author focuses on other projects, and it is meant to resume. Until then there is no active development, no new releases, and issues and pull requests are not reviewed. The latest release is [0.4.0](https://github.com/gabinfor/metal-vibe-tracer/releases/tag/v0.4.0); `main` also holds the changes listed under *Unreleased* in [CHANGELOG.md](CHANGELOG.md), which are not released yet. The code, documentation and measurements are kept as they were when the project was paused, and the MIT license applies.
 
 ![Architectural Pavilion lit by an HDRI environment: mirror, copper and glass spheres and a gold cylinder](docs/images/pavilion-hdri.jpg)
 
@@ -252,7 +252,7 @@ Each run writes diagnostic images and fixtures to its own `build/checks/runs/ver
 
 </details>
 
-Release notes are in [CHANGELOG.md](CHANGELOG.md). The September 2026 audit, its remediation and the 2026-10-04 validation are archived in [docs/archive/](docs/archive/README.md). The application was distributed as an unsigned local build; signing, notarization and clean-machine installation were never done. See [REFERENCES.md](REFERENCES.md) for algorithm sources, dependency versions, and implementation adaptations.
+Release notes are in [CHANGELOG.md](CHANGELOG.md). The September 2026 audit, its remediation and the 2026-10-04 validation are archived in [docs/archive/](docs/archive/README.md). The application was distributed as an unsigned local build; signing, notarization and clean-machine installation are not done yet. See [REFERENCES.md](REFERENCES.md) for algorithm sources, dependency versions, and implementation adaptations.
 
 ## Known limitations
 

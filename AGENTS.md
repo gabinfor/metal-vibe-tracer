@@ -1,6 +1,6 @@
 # Project status
 
-The project is archived (user decision, 2026-12-03): it is on hold, and the README, `CONTRIBUTING.md` and `CHANGELOG.md` say so. Do not start new features, releases or refactors unless the user resumes the project; when they do, remove the archive notices in the same change. The rules below still apply to any change.
+The project is paused, not abandoned (user decision, 2026-12-03): it is archived while the user focuses on other projects and is meant to resume later, and the README, `CONTRIBUTING.md` and `CHANGELOG.md` say so. Keep that wording: describe it as paused, never as abandoned or unmaintained for good. Do not start new features, releases or refactors unless the user resumes the project; when they do, remove the archive notices in the same change. The rules below still apply to any change.
 
 # Renderer direction
 

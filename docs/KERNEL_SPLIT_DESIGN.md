@@ -1,6 +1,6 @@
 # Kernel split: profile and design
 
-Status: profiling done (2026-11-20); no split was implemented before the project was archived (2026-12-03).
+Status: profiling done (2026-11-20); no split is implemented yet; the work is on hold while the project is paused (2026-12-03).
 
 The study looked for ways to cut both noise per sample and frame time. This document records where the frame's GPU time goes on the Apple M4 and which restructuring the measurements support. The idea comes from `ZHENG2024COROUTINES` (GPU coroutines) and `LUISARENDER2022`, listed in `REFERENCES.md` as related work.
 
