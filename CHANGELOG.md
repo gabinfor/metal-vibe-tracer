@@ -8,7 +8,7 @@ These changes are on `main` but were never released: the project was archived on
 
 ### Project
 
-- **Archived:** the project is on hold and no longer maintained. The README, `AGENTS.md` and `CONTRIBUTING.md` say so, the implemented plans moved to `docs/archive/plans/`, and a final audit removed unused code and corrected stale references, notices and docs.
+- **Archived:** the project is on hold and no longer maintained. The README, `AGENTS.md` and `CONTRIBUTING.md` say so, the implemented plans moved to `docs/archive/plans/`, and a final audit removed unused code and corrected stale references, notices and docs. Two interface texts changed with it: the status line after opening a downloaded scene points to **Help › Credits and Licenses…** (it named the File menu), and the **Render strategy** tooltip says MetalFX also denoises Standard MIS.
 
 ### Rendering
 
