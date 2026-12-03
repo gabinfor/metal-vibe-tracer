@@ -31,7 +31,7 @@ Primary sources were checked where marked ✓. The rest is from a literature sea
 - **Position quantization** (16-bit per meshlet) saves a further 3 B per triangle but risks cracks on shared edges and outside conservative bounds. It is rejected here: the hardware path is already sensitive to vertex layout, and validation against Mitsuba requires exact geometry.
 - **AMD Dense Geometry Format** uses 128-byte blocks of up to 64 triangles. It reports 6–10× smaller triangle leaves and about 50% smaller BVHs (Barczak et al., HPG 2024 *(proposed `DGF2024`)*). It needs driver/hardware support that Metal does not expose. It is related work, not adopted.
 - **NVIDIA cluster acceleration structures (RTX Mega Geometry)** are build/update amortisation for NVIDIA hardware. Related work, not adopted.
-- **Compressed wide BVH (CWBVH8):** 80-byte nodes with quantized child boxes (Ylitie, Karras, Laine, HPG 2017 *(proposed `CWBVH2017`)*). It is a candidate for the software fallback only, in a later phase, because the M4 uses the hardware path.
+- **Compressed wide BVH (CWBVH8):** 80-byte nodes with quantized child boxes (Ylitie, Karras, Laine, HPG 2017 (`CWBVH2017`)). It is a candidate for the software fallback only, in a later phase, because the M4 uses the hardware path.
 - **Metal** ✓ (macOS 27 SDK headers and Apple documentation):
   - `MTLAccelerationStructureTriangleGeometryDescriptor` takes `vertexFormat`, `vertexStride` and a `uint16`/`uint32` index buffer.
   - **Per-primitive data** (`primitiveDataBuffer`, macOS 13+) stores small records in the structure. Apple warns that large records increase its size.

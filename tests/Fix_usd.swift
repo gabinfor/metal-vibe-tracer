@@ -3,8 +3,8 @@
   let folder = testOutputDirectory.appendingPathComponent("usd", isDirectory: true)
   func close(_ a: Float, _ b: Float, _ tolerance: Float = 0.001) -> Bool { abs(a - b) <= tolerance * max(1, abs(b)) }
 
-  // Degenerate faces, placeholder meshes and zero-scaled subtrees no longer abort the import; an
-  // unauthored focus orbits about the first surface on the view ray instead of a 0.1 mm pivot.
+  // Degenerate faces, placeholder meshes and zero-scaled subtrees do not abort the import; an
+  // unauthored focus orbits about the first surface on the view ray.
   let robust = try USDImporter.load(folder.appendingPathComponent("robust.usda"), into: ProjectDocument())
   let robustTriangles = try robust.document.graph!.renderTriangles()
   require(robustTriangles.count == 5 + 2 + 2 + 2 + 2, "robust USD stage flattens visible meshes only")

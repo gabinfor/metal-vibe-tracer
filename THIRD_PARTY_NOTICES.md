@@ -60,6 +60,19 @@ described above, lit additionally by a CC0 Poly Haven environment. It is derived
 statement of changes are in docs/images/README.md. It is not bundled with the
 application.
 
+## Renders of third-party scenes (scene browser thumbnails and documentation images)
+
+The application bundles Examples/Thumbnails, 480 x 270 renders of the scene
+browser's scenes. Those of scenes from Morgan McGuire's Computer Graphics Archive
+and Benedikt Bitterli's Rendering Resources are adapted works of those scenes and
+carry their licenses (CC0 1.0, CC BY 3.0, CC BY 4.0 or CC BY-SA 4.0, per scene); the
+attribution, license and statement of changes for each is in
+Examples/Thumbnails/README.md. The repository's documentation images of Crytek
+Sponza, San Miguel and the Amazon Lumberyard Bistro are attributed the same way in
+docs/images/README.md; they are not bundled with the application. The scenes
+themselves are not redistributed: the scene browser downloads them from their
+publishers on request.
+
 ## Intel Open Image Denoise
 
 Copyright Intel Corporation. Licensed under the Apache License,
