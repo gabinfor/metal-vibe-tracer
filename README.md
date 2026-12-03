@@ -10,7 +10,7 @@ Real-time ReSTIR, OpenPBR materials, OpenUSD import, and denoised exports.
 </div>
 
 > [!IMPORTANT]
-> **This project is paused, not abandoned (archived on 2026-12-03).** Development is on hold while the author focuses on other projects, and it is meant to resume. Until then there is no active development, no new releases, and issues and pull requests are not reviewed. The latest release is [0.4.0](https://github.com/gabinfor/metal-vibe-tracer/releases/tag/v0.4.0); `main` also holds the changes listed under *Unreleased* in [CHANGELOG.md](CHANGELOG.md), which are not released yet. The code, documentation and measurements are kept as they were when the project was paused, and the MIT license applies.
+> **This project is paused, not abandoned (archived on 2026-12-03).** I've put development on hold to focus on other projects, and I plan to come back to it. Until then I'm not developing it, cutting releases or reviewing issues and pull requests. The latest release is [0.4.0](https://github.com/gabinfor/metal-vibe-tracer/releases/tag/v0.4.0); `main` also holds the changes listed under *Unreleased* in [CHANGELOG.md](CHANGELOG.md), which are not released yet. I've left the code, documentation and measurements as they were when I paused it, and the MIT license applies.
 
 ![Architectural Pavilion lit by an HDRI environment: mirror, copper and glass spheres and a gold cylinder](docs/images/pavilion-hdri.jpg)
 

@@ -1,6 +1,6 @@
 # Contributing
 
-**Metal Vibe Tracer is paused (archived on 2026-12-03), not abandoned.** While it is paused, issues and pull requests are not reviewed; they will be welcome again when development resumes. You are welcome to fork it under the [MIT License](LICENSE). The rules below apply to contributions when the project resumes, and to a fork that wants to keep its references and notices in order.
+**Metal Vibe Tracer is paused (archived on 2026-12-03), not abandoned.** While it's paused I'm not reviewing issues or pull requests; they'll be welcome again when I resume development. You are welcome to fork it under the [MIT License](LICENSE). The rules below apply to contributions when the project resumes, and to a fork that wants to keep its references and notices in order.
 
 ## Licensing of contributions
 
