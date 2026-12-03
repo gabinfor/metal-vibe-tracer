@@ -82,9 +82,6 @@ looks=[mat('Floor',{'base_color':('color3f',(0.2,0.2,0.2)),'specular_roughness':
        mat('LightBar',{'base_color':('color3f',(0,0,0)),'emission_color':('color3f',(1,1,1)),'emission_luminance':('float',60)})]
 prisms=[];bars=[]
 side,height,eye,slit=0.36,0.55,(0,0.42,2.7),2.0;r=side/math.sqrt(3)
-def cauchy(nd,vd,l):
-    # OPENPBR dispersion: n = A + B / lambda^2 through n_d with V_d from the F and C lines (micrometres).
-    lF,ld,lC=.4861327,.5875618,.6562725;B=(nd-1)/(vd*(lF**-2-lC**-2));return nd-B/ld**2+B/l**2
 def trace2d(verts,o,d,n):
     # Camera ray (x, z) through a prism; the exit point and direction after exactly two refractions, else None.
     cen=(sum(v[0] for v in verts)/3,sum(v[1] for v in verts)/3);inside=False

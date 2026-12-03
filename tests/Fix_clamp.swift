@@ -1,5 +1,5 @@
-// The optional indirect clamp (StudioOptions.indirectClamp, MSL path_add / indirect_clamped): off renders exactly
-// as before, direct lighting is never clamped, a cap far above every sample changes only the order of additions,
+// The optional indirect clamp (StudioOptions.indirectClamp, MSL path_add / indirect_clamped): off leaves the image
+// unchanged, direct lighting is never clamped, a cap far above every sample changes only the order of additions,
 // and a low cap lowers the mean and the brightest pixels (fireflies) of indirect light, in the path loop and in
 // volume_path.
 @MainActor func fixClampChecks() throws {

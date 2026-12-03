@@ -406,7 +406,7 @@ def check_noise(data, icdfs, lut):
                 jt = math.sqrt(sum(varj) / 3.0) / y
                 return ind, jt
             ind, jt = stats(icdfs[i])
-            uind, ujt = stats(uniform)
+            _, ujt = stats(uniform)
             check(jt <= ind * (1.0 + 1e-9), "%s/%s: jittered (%.4f) worse than independent (%.4f)" % (preset[0], name, jt, ind))
             worst_ratio = max(worst_ratio, jt / ind)
             lines.append("%-6s %-5s  independent %.4f  jittered %.4f  (x%.2f)   uniform-pdf jittered %.4f" % (

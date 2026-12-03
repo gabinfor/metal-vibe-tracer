@@ -12,7 +12,7 @@ MATERIALS=1016;NODES=65535
 # The bundled SDK is a CPython 3.9 wheel; any other interpreter gets a concise requirement message.
 if sys.version_info[:2]!=(3,9):sys.exit('USD import failed: the bundled OpenUSD SDK requires /usr/bin/python3 CPython 3.9 (Xcode Command Line Tools); found Python '+sys.version.split()[0]+'.')
 sys.path.insert(0,str(HERE/'OpenUSD' if (HERE/'OpenUSD').exists() else HERE.parent/'build/OpenUSD'))
-try:from pxr import Usd, UsdGeom, UsdShade, UsdLux, Sdf, Gf, Ar
+try:from pxr import Usd, UsdGeom, UsdShade, UsdLux, Gf, Ar
 except ImportError as e:sys.exit('USD import failed: the bundled OpenUSD SDK could not be loaded ('+str(e)+'); rebuild the app or run scripts/prepare_usd.py.')
 
 # Indexed reads: iterating a Gf vector ends through a per-element IndexError, about 100x slower.

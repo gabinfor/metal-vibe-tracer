@@ -507,7 +507,7 @@ extension StudioController {
       let credit = entry.credit, let license = entry.license, let shot = showcaseShot(entry)
     else { return }
     beginImportUSD(
-      from: url, opened: "Opened \(entry.title) \(credit), \(license). Credits: File > Credits and Licenses….",
+      from: url, opened: "Opened \(entry.title) \(credit), \(license). Credits: Help > Credits and Licenses….",
       sceneTitle: entry.title, failed: { [weak self] in self?.catalogOpenFailed(entry, $0) },
       adjust: {
         shot.apply(to: &$0)
@@ -527,7 +527,7 @@ extension StudioController {
     }) { [weak self] in
       self?.catalogSceneTitle = entry.title
       self?.changed()
-      self?.show("Opened \(entry.title) \(credit), \(license). Credits: File > Credits and Licenses….")
+      self?.show("Opened \(entry.title) \(credit), \(license). Credits: Help > Credits and Licenses….")
     }
   }
   // Opens an OBJ chosen with Open Scene File as a new, unsaved, untitled project, framed to the model.

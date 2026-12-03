@@ -1,6 +1,6 @@
 # OpenUSD import and reference scenes
 
-Use **Objects → Open USD scene…** in Metal Vibe Tracer. The official OpenUSD 26.08 SDK composes the stage; the existing Swift/Metal renderer renders the imported snapshot. USDA, USDC, USD and USDZ are supported. OpenUSD supplies scene interchange, not a replacement rendering engine.
+Use **File › Open Scene File…** (or the main menu's **Open Scene File…**) in Metal Vibe Tracer. The official OpenUSD 26.08 SDK composes the stage; the existing Swift/Metal renderer renders the imported snapshot. USDA, USDC, USD and USDZ are supported. OpenUSD supplies scene interchange, not a replacement rendering engine.
 
 ## A complete reference we can use now
 
@@ -30,7 +30,7 @@ This establishes a usable scene for visual inspection. It is **not yet a matched
 
 ## Larger scene for a later benchmark
 
-[Amazon Lumberyard Bistro from NVIDIA ORCA](https://developer.nvidia.com/orca/amazon-lumberyard-bistro) is the stronger architectural benchmark candidate. It originated in Lumberyard; ORCA provides FBX plus Falcor camera/light files and a CC-BY-4.0 license. Its interior has 1,046,609 triangles and exterior 2,832,120, exceeding our current 500,000 limit. It has not been downloaded or imported. A future step is FBX-to-USD conversion and a larger-scene acceleration/memory budget, followed by material/light validation against Falcor.
+[Amazon Lumberyard Bistro from NVIDIA ORCA](https://developer.nvidia.com/orca/amazon-lumberyard-bistro) is the stronger architectural benchmark candidate. It originated in Lumberyard; ORCA provides FBX plus Falcor camera/light files and a CC-BY-4.0 license. Its interior has 1,046,609 triangles and exterior 2,832,120. The McGuire archive's OBJ version opens from the scene browser (**Downloads**); ORCA's FBX release with its Falcor cameras and lights was never imported.
 
 ## Current coverage
 
@@ -44,4 +44,4 @@ This establishes a usable scene for visual inspection. It is **not yet a matched
 | Camera | Perspective camera poses/FOV become saved orbit views; first valid camera is active. The orbit pivot is the first surface on the view ray; the optical focus distance is kept only when authored. |
 | Persistence | Embedded `.vtrace` snapshot, import report, undo and cancellation; original USD files are unchanged. |
 
-No USD export, live layer/variant editing, animation playback, skinning, point instancers, subdivision evaluation, volumes, arbitrary shader execution, OCIO, full lens models, light shaping/linking/filtering, or external MaterialX Sdf composition. Meshes render two-sided. Dome orientation/tint and distant-light tint are not applied. The report exposes skipped/approximated features. Limits: 256 nodes, 56 imported materials, 500,000 triangles across instances, and existing MaterialX image/instruction limits. Imports are built in a helper process run by `/usr/bin/python3` (CPython 3.9); other interpreters are refused with a message. Cancellation, failure or quitting preserves the active project and stops the helper. Opening a USD scene starts an untitled document without the previous project's file association or saved views.
+No USD export, live layer/variant editing, animation playback, skinning, point instancers, subdivision evaluation, volumes, arbitrary shader execution, OCIO, full lens models, light shaping on sphere lights, IES profiles, light linking/filtering, or external MaterialX Sdf composition. Meshes render two-sided. Only a dome's turn about +Y is applied (not a tilted pole), and a textured dome's colour and distant-light tint are not applied. The report exposes skipped/approximated features. Limits: 65,535 nodes, 1,016 imported materials, 16,000,000 stored and 64,000,000 rendered triangles, and existing MaterialX image/instruction limits. Imports are built in a helper process run by `/usr/bin/python3` (CPython 3.9); other interpreters are refused with a message. Cancellation, failure or quitting preserves the active project and stops the helper. Opening a USD scene starts an untitled document without the previous project's file association or saved views.

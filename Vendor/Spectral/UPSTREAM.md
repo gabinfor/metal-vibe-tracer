@@ -4,7 +4,7 @@ Inputs of `scripts/generate_spectral_tables.py`, which pins every file below by 
 refuses to run if one differs. All files are unmodified upstream copies (the CSVs keep CIE's
 formatting; `XYZWarp.h` keeps its CRLF line endings and copyright header). Retrieved 2026-10-02.
 See `REFERENCES.md` (`CIEDATA`, `PETERS2019`, `FOURIERSRGB2019`) and `THIRD_PARTY_NOTICES.md`.
-Nothing here is bundled with the application yet; the generated tables live in `build/SpectralTables`.
+`build.sh` bundles `CIE/CIE_xyz_1931_2deg.csv` unmodified; the generated tables are built into `build/SpectralTables` and bundled from there.
 
 ## CIE datasets (`CIE/`)
 

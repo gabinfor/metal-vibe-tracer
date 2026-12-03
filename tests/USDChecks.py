@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Exercise the real SDK bridge with composed layers, packages and schemas."""
-import sys,pathlib,json,importlib.util,zipfile,re,os
+import sys,pathlib,json,importlib.util,re,os
 def check(condition,message):
  # Explicit failures: unlike assert, these still run under python -O / PYTHONOPTIMIZE.
  if not condition:sys.exit('FAIL: USDChecks.py: '+str(message))
@@ -11,7 +11,7 @@ version=re.search(r'^VERSION = "([^"]+)"$',(ROOT/'scripts/prepare_usd.py').read_
 check(manifest['version']==version and manifest['python']=='cp39' and len(manifest['sha256'])==64,"manifest['version']==version and manifest['python']=='cp39' and len(manifest['sha256'])==64")
 check(runtime.is_dir() and (runtime/'pxr/Usd/_usd.so').is_file(),"runtime.is_dir() and (runtime/'pxr/Usd/_usd.so').is_file()")
 sys.path.insert(0,str(ROOT/'build/OpenUSD'))
-from pxr import Usd,UsdGeom,UsdShade,UsdLux,UsdUtils,Gf,Sdf
+from pxr import Usd,UsdGeom,UsdShade,UsdLux,UsdUtils,Sdf
 spec=importlib.util.spec_from_file_location('usd_bridge',ROOT/'scripts/usd_bridge.py');bridge=importlib.util.module_from_spec(spec);spec.loader.exec_module(bridge)
 # Per-run directory from verify.py (VIBE_TEST_OUTPUT), so concurrent runs never share fixtures.
 out=pathlib.Path(os.environ.get('VIBE_TEST_OUTPUT',ROOT/'build/checks'))/'usd';out.mkdir(parents=True,exist_ok=True)

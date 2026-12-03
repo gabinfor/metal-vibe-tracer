@@ -1,8 +1,8 @@
 # Kernel split: profile and design
 
-Status: profiling done (2026-11-20); no split is implemented yet.
+Status: profiling done (2026-11-20); no split is implemented yet; the work is on hold while the project is paused (2026-12-03).
 
-The next release aims to cut both noise per sample and frame time. This document records where the frame's GPU time goes on the Apple M4 and which restructuring the measurements support. The idea comes from `ZHENG2024COROUTINES` (GPU coroutines) and `LUISARENDER2022`, listed in `REFERENCES.md` as related work.
+The study looked for ways to cut both noise per sample and frame time. This document records where the frame's GPU time goes on the Apple M4 and which restructuring the measurements support. The idea comes from `ZHENG2024COROUTINES` (GPU coroutines) and `LUISARENDER2022`, listed in `REFERENCES.md` as related work.
 
 ## Tool
 
@@ -70,7 +70,7 @@ Experiments on the fixtures (temporary shader edits, initial paths in ms per fra
 
 ## Options
 
-1. **Cheaper BSDF work** (most direct): compile only the lobes a scene uses (the OpenPBR feature toggles and the Lambert fast path in progress on `perf/shading-throughput`), and avoid the second `OpenPBR_PreparedBsdf` that spectral transport prepares per vertex (RGB transport measured 24% faster on Sponza).
+1. **Cheaper BSDF work** (most direct): compile only the lobes a scene uses (the OpenPBR feature toggles and the Lambert fast path for matte imported materials, both implemented), and avoid the second `OpenPBR_PreparedBsdf` that spectral transport prepares per vertex (RGB transport measured 24% faster on Sponza).
 2. **Wavefront split of the path tree** (the coroutine paper's split points): a per-bounce host loop of a trace-and-resolve kernel and a vertex kernel (NEE, RIS candidate, BSDF sample), with the path state in a per-pixel buffer and a compacted queue of live paths. Traversal then runs without the BSDF's registers, and paths can be sorted by material before the vertex kernel. The BSDF arithmetic itself stays, so the gain is bounded by the occupancy and divergence the split removes; the reservoir and reconnection state must round-trip exactly (`tests/Fix_restir-pt.swift`, `tests/Fix_restcv.swift`).
 
 `paired shifts` (`restir_pt_shift_kernel`, up to 34%) replays paths through the same BSDF code, so option 1 also applies there.

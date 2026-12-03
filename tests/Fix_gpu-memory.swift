@@ -103,7 +103,7 @@
       index += 1
     }
   }
-  // Every slot's SurfaceSettings is bound as one buffer (index 1), so the slot count is no longer
+  // Every slot's SurfaceSettings is bound as one buffer (index 1), so the slot count is not
   // bound by setBytes' 4 KB; MSL MATERIAL_SLOTS and GRAPH_IMAGES match SceneLimits.
   require(renderer.materials.settings.count == SceneLimits.materials, "one SurfaceSettings per material slot")
   do {

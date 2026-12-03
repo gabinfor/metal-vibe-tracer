@@ -20,7 +20,7 @@
 
 ## Global Constraints
 
-- Starts after the scene browser plan (`docs/superpowers/plans/2026-11-10-scene-browser.md`) is merged; Task 7 needs `SceneEntry`, Tasks 1–6 do not.
+- Starts after the scene browser plan (`docs/archive/plans/2026-11-10-scene-browser.md`) is merged; Task 7 needs `SceneEntry`, Tasks 1–6 do not.
 - `AGENTS.md` applies to every task: `REFERENCES.md` and the affected docs change in the same change as the code; keep citation keys; no unused code; no drive-by refactors.
 - No new runtime dependency and no helper process. Mitsuba's Python package is used only by scripts under `scripts/`.
 - Tests need neither the network nor Mitsuba. Run them with `python3 tests/verify.py --only Fix_mitsuba.swift`; the full suite runs once, in Task 9.

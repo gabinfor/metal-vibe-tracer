@@ -621,7 +621,7 @@ struct GraphHeader { int4 roots0, roots1, roots2, info, roots3; };
 // Slots 0-7 are the procedural scenes' surfaces; imported materials take 8 and up. Object IDs
 // of imported scene-graph nodes start after the slots (MATERIAL_SLOTS + node index).
 #define MATERIAL_SLOTS 1024u
-// float4 per slot in MaterialResources.spectralMaterials (MaterialLibrary.slotStride).
+// float4 per slot in MaterialResources.spectralMaterials (MaterialLibrary.slotParameters).
 #define SLOT_PARAMETERS 8u
 #define GRAPH_IMAGES 4096u
 // Argument-buffer IDs: small members first, then the two texture arrays (MaterialLibrary.Argument).
@@ -3489,8 +3489,8 @@ bool restir_gi_has_complementary_bsdf(float pathDepth) {
 // sky reached after two (mirror and glass chains do not count, so a surface seen in a mirror keeps its direct
 // light); ReSTIR GI is indirect, and with unified ReSTIR PT its whole reused estimate is,
 // which removes fireflies and the energy of the rare bright paths that cause them. path_add sends a
-// contribution to the direct sum, or to the indirect sum when the clamp is on, so an unclamped sample adds
-// exactly as before.
+// contribution to the direct sum, or to the indirect sum when the clamp is on, so with the clamp off every
+// contribution goes to the direct sum.
 bool indirect_clamp_on(constant Uniforms &u) { return u.pathOptions.w > 0.0f; }
 void path_add(thread float3 &direct, thread float3 &indirect, float3 c, bool isIndirect, constant Uniforms &u) {
     if (isIndirect && indirect_clamp_on(u)) indirect += c; else direct += c;
@@ -9015,14 +9015,13 @@ final class MaterialLibrary {
     // film weight, thickness in micrometres and IOR), from the slots' MaterialX constants;
     // spectralOverrides replaces a slot's (test scenes).
     var spectralOverrides: [Int: SIMD4<Float>] = [:] { didSet { bindingsDirty = true } }
-    // Per slot, MaterialLibrary.slotStride float4 (MSL SLOT_PARAMETERS; docs/VOLUME_DESIGN.md §5): the spectral
+    // Per slot, SLOT_PARAMETERS float4 (MSL; docs/VOLUME_DESIGN.md §5): the spectral
     // OpenPBR parameters (MSL SpectralMaterial), the constant specular_color (rgb; MSL slot_specular_color) and thin-walled
     // subsurface_scatter_anisotropy (w; MSL slot_subsurface_anisotropy), the
     // constant transmission_color (rgb) and geometry_thin_walled (w; MSL slot_transmission), the emitter
     // record, colour and shaping (EmitterLight.slotParameters; MSL slot_emitter, emitter_shaping), and a
     // interior medium (MaterialXProgram.medium: transmission_scatter, depth; then anisotropy, the boundary flag, the
     // Rayleigh flag and the specular anisotropy rotation, MaterialXProgram.anisotropyRotation; MSL slot_anisotropy_rotation).
-    static let slotStride = 8
     var slotParameters: [SIMD4<Float>] {
         let observer = CIEObserver.shared
         // After the slots, one float4: the number of emitter records (MSL emitter_records).

@@ -1,8 +1,14 @@
 # Changelog
 
-Metal Vibe Tracer is in early development: releases are validated builds, not stable APIs or file formats. Every method below is cited, with its adaptations, in [REFERENCES.md](REFERENCES.md); measurements are in [tests/PERFORMANCE.md](tests/PERFORMANCE.md) and [docs/SCENE_STORAGE_DESIGN.md](docs/SCENE_STORAGE_DESIGN.md).
+Metal Vibe Tracer is in early development, paused (archived, not abandoned) since 2026-12-03: releases are validated builds, not stable APIs or file formats. Every method below is cited, with its adaptations, in [REFERENCES.md](REFERENCES.md); measurements are in [tests/PERFORMANCE.md](tests/PERFORMANCE.md) and [docs/SCENE_STORAGE_DESIGN.md](docs/SCENE_STORAGE_DESIGN.md).
 
 ## Unreleased
+
+These changes are on `main` but not released yet: the project was paused (archived) on 2026-12-03, after 0.4.0.
+
+### Project
+
+- **Paused (archived), not abandoned:** development is on hold, to be resumed later. The README, `AGENTS.md` and `CONTRIBUTING.md` say so, the implemented plans moved to `docs/archive/plans/`, and a final audit removed unused code and corrected stale references, notices and docs. Two interface texts changed with it: the status line after opening a downloaded scene points to **Help › Credits and Licenses…** (it named the File menu), and the **Sampling strategy** tooltip says MetalFX also denoises Standard MIS.
 
 ### Rendering
 
@@ -30,7 +36,7 @@ Metal Vibe Tracer is in early development: releases are validated builds, not st
 - **File drops:** drop a `.vtrace` project, a scene file (`.usd`, `.usda`, `.usdc`, `.usdz`, `.gltf`, `.glb`, `.obj` or Mitsuba `.xml`), an `.hdr` or `.exr` environment image or a `.mtlx` material on the window or the main menu to open it like **Open Project…**, **Open Scene File…**, **Load Environment Image…** or **Import MaterialX…**. One file at a time; anything else is refused with a message.
 - **Exports show in the viewport as they render:** during **Render and Export…** the viewport shows the export itself, scaled to fit and updated after every batch of samples, instead of the frozen preview (for a denoised export, the image before OIDN). The preview returns when the file has been written or the export is cancelled.
 - **Render › Limit GPU Load** (on by default, remembered by the app): the viewport and exports leave a tenth of the GPU's time free, so the rest of the system stays responsive while a heavy scene renders. GPU-bound renders take about a tenth longer; on an M4, another GPU client's wait behind the Architectural Pavilion's 1920 × 1080 export fell from about 1 s to 0.1 s ([tests/PERFORMANCE.md](tests/PERFORMANCE.md), GPU load limit). Turn it off for the fastest render.
-- **Resizable inspector and remembered window:** drag the inspector's left edge to resize it from 280 to 520 pt (380 pt by default, remembered), and the main window reopens at the size and position it had at quit.
+- **Resizable inspector and remembered window:** drag the inspector's left edge to resize it from 280 to 520 pt (340–380 pt by default, remembered), and the main window reopens at the size and position it had at quit.
 - **Removed:** the **Inspector page** popup, the Settings page with **‹ Back to Inspector**, **Settings…** and ⌘,; the toolbar's **Open…**, **Save** and **Settings…**; the Project & Export tab's project buttons (**New project**, **Open project…**, **Save project**, **Save project as…**); the Render page's Display section; the paragraphs under inspector controls.
 - **Behaviour changes:** **Reset Transform** keeps an object's **Visible** state (it used to show a hidden object). The **Field of view, °** reset returns to the scene's own default (38° Pavilion, 40° Veach MIS Benchmark, 42° the others, or an imported scene's camera) instead of 38°. A scene opened from the scene browser shows its catalog title in the scene row until the project is saved or replaced, instead of "Untitled".
 
